@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Builder - Create Multichannel LinkedIn Campaigns</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-cube">
+                    <img src="logo.png" alt="Logo" class="logo-image" onerror="this.src='logo.svg'">
+                </div>
+                <h1>Campaign Builder</h1>
+            </div>
+            <p class="tagline">Create Multichannel LinkedIn campaigns in minutes</p>
+        </header>
+
+        <!-- Lead Capture Form -->
+        <div class="lead-capture" id="leadCapture">
+            <h2>Get Your Free Campaign Strategy</h2>
+            <p>Enter your details below to receive your personalized campaign strategy and unlock exclusive LinkedIn appointment setter instructions.</p>
+            
+                         <form id="leadForm" class="lead-form">
+                 <div class="form-group">
+                     <label for="leadName">First Name *</label>
+                     <input type="text" id="leadName" name="leadName" required placeholder="Your first name">
+                 </div>
+                 
+                 <div class="form-group">
+                     <label for="leadEmail">Email Address *</label>
+                     <input type="email" id="leadEmail" name="leadEmail" required placeholder="your@email.com">
+                 </div>
+                 
+                 <button type="submit" class="btn btn-primary">
+                     <i class="fas fa-rocket"></i> Start Building My Campaign
+                 </button>
+             </form>
+        </div>
+
+        <!-- Campaign Builder Form (Hidden initially) -->
+        <div class="campaign-builder" id="campaignBuilder" style="display: none;">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">Step 1 of 5</span>
+            </div>
+
+                         <form id="campaignForm" class="campaign-form">
+                                   <!-- Step 1: LinkedIn URL Exchange -->
+                  <div class="form-step active" id="step1">
+                      <h2><i class="fas fa-linkedin"></i> BONUS: Get your LinkedIn AI Agent Appointment Setter Instructions - For free</h2>
+                      
+                      <div class="form-group">
+                          <label for="leadLinkedIn">LinkedIn Profile URL (Optional)</label>
+                          <input type="url" id="leadLinkedIn" name="leadLinkedIn" 
+                              placeholder="https://linkedin.com/in/yourprofile">
+                          <small class="help-text">Get your LinkedIn AI Agent Appointment Setter Instructions - For free</small>
+                      </div>
+                      
+                      <div class="form-group">
+                          <p style="text-align: center; color: #666; font-style: italic;">
+                              <i class="fas fa-gift"></i> 
+                              <strong>Bonus:</strong> Users who provide their LinkedIn URL receive our premium appointment setter agent instructions worth $497!
+                          </p>
+                      </div>
+                  </div>
+
+                 <!-- Step 2: Core Offer & Target -->
+                 <div class="form-step" id="step2">
+                    <h2><i class="fas fa-target"></i> Core Offer & Target</h2>
+                    
+                    <div class="form-group">
+                        <label for="offer">Your offer in one line *</label>
+                        <input type="text" id="offer" name="offer" required 
+                            placeholder="Example: SOC2-ready data pipeline for Series B fintechs">
+                        <small class="help-text">Keep it short and specific to your value proposition</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="icp">Primary ICP *</label>
+                        <div class="icp-selector">
+                            <select id="icpIndustry" name="icpIndustry" required>
+                                <option value="">Industry</option>
+                                <option value="SaaS">SaaS</option>
+                                <option value="Fintech">Fintech</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="E-commerce">E-commerce</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Consulting">Consulting</option>
+                                <option value="Agency">Agency</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <select id="icpSize" name="icpSize" required>
+                                <option value="">Company Size</option>
+                                <option value="1-10">1-10 employees</option>
+                                <option value="11-50">11-50 employees</option>
+                                <option value="51-200">51-200 employees</option>
+                                <option value="201-1000">201-1000 employees</option>
+                                <option value="1000+">1000+ employees</option>
+                            </select>
+                            <select id="icpRegion" name="icpRegion" required>
+                                <option value="">Region</option>
+                                <option value="North America">North America</option>
+                                <option value="Europe">Europe</option>
+                                <option value="UK">UK</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Asia">Asia</option>
+                                <option value="Global">Global</option>
+                            </select>
+                        </div>
+                        <small class="help-text">Example: SaaS • 50–500 employees • North America</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seniority">Seniority *</label>
+                        <div class="chip-selector">
+                            <label class="chip-option">
+                                <input type="checkbox" name="seniority" value="C-Level" required>
+                                <span class="chip">C-Level</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="seniority" value="VP">
+                                <span class="chip">VP</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="seniority" value="Director">
+                                <span class="chip">Director</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="seniority" value="Head of">
+                                <span class="chip">Head of</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="seniority" value="Manager">
+                                <span class="chip">Manager</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="seniority" value="Senior">
+                                <span class="chip">Senior</span>
+                            </label>
+                        </div>
+                        <small class="help-text">Select all that apply</small>
+                    </div>
+
+                                         <div class="form-group">
+                         <label for="painPoint">Top pain you solve *</label>
+                         <input type="text" id="painPoint" name="painPoint" required 
+                             placeholder="Example: Missed SLAs due to flaky data">
+                         <small class="help-text">The primary problem your solution addresses</small>
+                     </div>
+                </div>
+
+                <!-- Step 2: Proof & Deal Details -->
+                <div class="form-step" id="step2">
+                    <h2><i class="fas fa-chart-line"></i> Proof & Deal Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="primaryProof">Primary proof *</label>
+                        <input type="text" id="primaryProof" name="primaryProof" required 
+                            placeholder="Example: Case study: cut error rates 43% in 90 days">
+                        <small class="help-text">Your best case study, testimonial, or result</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dealSize">Deal size & cycle *</label>
+                        <div class="deal-selector">
+                            <select id="dealSize" name="dealSize" required>
+                                <option value="">Deal Size</option>
+                                <option value="10k-25k">$10k - $25k</option>
+                                <option value="25k-50k">$25k - $50k</option>
+                                <option value="50k-120k">$50k - $120k</option>
+                                <option value="120k-250k">$120k - $250k</option>
+                                <option value="250k+">$250k+</option>
+                            </select>
+                            <select id="dealCycle" name="dealCycle" required>
+                                <option value="">Sales Cycle</option>
+                                <option value="1-2 months">1-2 months</option>
+                                <option value="2-4 months">2-4 months</option>
+                                <option value="4-6 months">4-6 months</option>
+                                <option value="6+ months">6+ months</option>
+                            </select>
+                        </div>
+                        <small class="help-text">Example: $50k–$120k • 2–4 months</small>
+                    </div>
+
+                                         <div class="form-group">
+                         <label for="messagingStyle">Messaging style *</label>
+                         <div class="radio-group">
+                             <label class="radio-option">
+                                 <input type="radio" name="messagingStyle" value="Direct" required>
+                                 <span class="radio-custom"></span>
+                                 <div class="radio-content">
+                                     <strong>Direct</strong>
+                                     <small>Straight to the point, problem-solution focused</small>
+                                 </div>
+                             </label>
+                             <label class="radio-option">
+                                 <input type="radio" name="messagingStyle" value="Insight-led">
+                                 <span class="radio-custom"></span>
+                                 <div class="radio-content">
+                                     <strong>Insight-led</strong>
+                                     <small>Share industry insights, then connect to solution</small>
+                                 </div>
+                             </label>
+                             <label class="radio-option">
+                                 <input type="radio" name="messagingStyle" value="Challenger">
+                                 <span class="radio-custom"></span>
+                                 <div class="radio-content">
+                                     <strong>Challenger</strong>
+                                     <small>Challenge assumptions, disrupt thinking</small>
+                                 </div>
+                             </label>
+                             <label class="radio-option">
+                                 <input type="radio" name="messagingStyle" value="Friendly">
+                                 <span class="radio-custom"></span>
+                                 <div class="radio-content">
+                                     <strong>Friendly</strong>
+                                     <small>Warm, conversational, relationship-focused</small>
+                                 </div>
+                             </label>
+                         </div>
+                     </div>
+
+
+                </div>
+
+                <!-- Step 3: Volume & Constraints -->
+                <div class="form-step" id="step3">
+                    <h2><i class="fas fa-cogs"></i> Volume & Constraints</h2>
+                    
+
+
+                    <div class="form-group">
+                        <label for="toneToAvoid">Tone to avoid</label>
+                        <div class="chip-selector">
+                            <label class="chip-option">
+                                <input type="checkbox" name="toneToAvoid" value="Hypey">
+                                <span class="chip">Hypey</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="toneToAvoid" value="Buzzwords">
+                                <span class="chip">Buzzwords</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="toneToAvoid" value="Aggressive">
+                                <span class="chip">Aggressive</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="toneToAvoid" value="Salesy">
+                                <span class="chip">Salesy</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="checkbox" name="toneToAvoid" value="Generic">
+                                <span class="chip">Generic</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brandConstraints">Brand constraints</label>
+                        <textarea id="brandConstraints" name="brandConstraints" rows="3" 
+                            placeholder="Taboo claims, regulated words, NDAs, etc."></textarea>
+                        <small class="help-text">Any words or claims to avoid</small>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" id="nextBtn" class="btn btn-primary">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-success" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> Generate Campaign
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="resultsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
