@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Apps Script Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        .loading { background: #fff3cd; border-color: #ffeaa7; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Google Apps Script Connection Debug</h1>
+    
+    <div class="test-section">
+        <h3>1. Direct URL Test</h3>
+        <p>Click to test if the Google Apps Script URL is accessible:</p>
+        <button onclick="testDirectURL()">Test Direct URL</button>
+        <div id="directResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>2. GET Request Test</h3>
+        <p>Test a simple GET request to the Google Apps Script:</p>
+        <button onclick="testGetRequest()">Test GET Request</button>
+        <div id="getResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>3. POST Request Test (Create Row)</h3>
+        <p>Test creating a new user row:</p>
+        <button onclick="testCreateRow()">Test Create Row</button>
+        <div id="createResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>4. POST Request Test (Generate Campaign)</h3>
+        <p>Test AI campaign generation:</p>
+        <button onclick="testGenerateCampaign()">Test AI Generation</button>
+        <div id="generateResult"></div>
+    </div>
+
+    <script>
+        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3IK4ycG-rE9OzWAGoPdBubZ4wN9lRvGCqdh_mve43F3xoqfDvmINSn51ONOYQNsjU/exec';
+
+        function showResult(elementId, message, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.className = isSuccess ? 'success' : 'error';
+            element.innerHTML = `<pre>${message}</pre>`;
+        }
+
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.className = 'loading';
+            element.innerHTML = '<p>⏳ Testing...</p>';
+        }
+
+        async function testDirectURL() {
+            showLoading('directResult');
+            try {
+                const response = await fetch(GOOGLE_APPS_SCRIPT_URL);
+                const text = await response.text();
+                showResult('directResult', `Status: ${response.status}\nResponse: ${text}`, response.ok);
+            } catch (error) {
+                showResult('directResult', `Error: ${error.message}`, false);
+            }
+        }
+
+        async function testGetRequest() {
+            showLoading('getResult');
+            try {
+                const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const text = await response.text();
+                showResult('getResult', `Status: ${response.status}\nResponse: ${text}`, response.ok);
+            } catch (error) {
+                showResult('getResult', `Error: ${error.message}`, false);
+            }
+        }
+
+        async function testCreateRow() {
+            showLoading('createResult');
+            try {
+                const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'createRow',
+                        isFirstUser: false,
+                        name: 'Test User',
+                        email: 'test@example.com',
+                        timestamp: new Date().toISOString()
+                    })
+                });
+                
+                const result = await response.json();
+                showResult('createResult', `Status: ${response.status}\nResponse: ${JSON.stringify(result, null, 2)}`, response.ok);
+            } catch (error) {
+                showResult('createResult', `Error: ${error.message}`, false);
+            }
+        }
+
+        async function testGenerateCampaign() {
+            showLoading('generateResult');
+            try {
+                const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'generateCampaign',
+                        campaignData: {
+                            offer: 'Test Offer',
+                            icpIndustry: 'Technology',
+                            icpSize: '50-200 employees',
+                            icpRegion: 'North America',
+                            seniority: ['C-Level', 'VP'],
+                            painPoint: 'Test pain point',
+                            primaryProof: 'Test proof',
+                            dealSize: '$10k-$50k',
+                            dealCycle: '1-3 months',
+                            messagingStyle: 'Professional',
+                            toneToAvoid: ['Salesy'],
+                            brandConstraints: 'None'
+                        },
+                        timestamp: new Date().toISOString()
+                    })
+                });
+                
+                const result = await response.json();
+                showResult('generateResult', `Status: ${response.status}\nResponse: ${JSON.stringify(result, null, 2)}`, response.ok);
+            } catch (error) {
+                showResult('generateResult', `Error: ${error.message}`, false);
+            }
+        }
+    </script>
+</body>
+</html>
